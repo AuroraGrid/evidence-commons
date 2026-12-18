@@ -7,3 +7,7 @@ This package contains **three fictional public practice exercises**. It does not
 See [installation](INSTALL.md), [release notes](RELEASE_NOTES.md) and [limitations](LIMITATIONS.md). If you cannot use the interactive interface, open `demo/cases.py` as plain text, read the three case descriptions and their source records, and write down your decision, citations and uncertainty. No browser or Python is needed for that reading exercise.
 
 A result reflects the judgment and evidence you entered, not an independent determination of source truth or permission to act. Use fictional data only.
+
+## License
+
+Copyright 2026 Hasan Raza Kazmi. The free core in this package is licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE). The license does not grant permission to use KAHRELUM trademarks.

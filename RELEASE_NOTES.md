@@ -1,4 +1,4 @@
-# Proposed release: 0.3.0
+# Evidence Commons 0.3.0
 
 - Three new fictional practice exercises: a community notice, a maintenance exception and an archive catalog entry.
 - Updated in-app descriptions and usage documentation. The review engine, local server, schema, client JavaScript and CSS are unchanged from the private technical baseline.
