@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Evidence Commons v0.2 case (descriptive; runtime applies additional rules)",
+  "type": "object",
+  "required": [
+    "case_id",
+    "decision",
+    "reviewer",
+    "cutoff",
+    "synthetic",
+    "sources",
+    "checks"
+  ],
+  "properties": {
+    "case_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "decision": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "reviewer": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "cutoff": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "synthetic": {
+      "const": true
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "reference"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 4096
+          },
+          "reference": {
+            "type": "string",
+            "maxLength": 4096
+          },
+          "available_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
+      "maxItems": 128
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "gate",
+          "state",
+          "sources"
+        ],
+        "properties": {
+          "gate": {
+            "enum": [
+              "cutoff_evidence",
+              "provenance",
+              "applicable_rules",
+              "authorization",
+              "missing_inputs",
+              "counterevidence",
+              "locked_record",
+              "escalation"
+            ]
+          },
+          "state": {
+            "enum": [
+              "PASS",
+              "GAP",
+              "UNKNOWN"
+            ]
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 4096
+            },
+            "maxItems": 128,
+            "uniqueItems": true
+          },
+          "rationale": {
+            "type": "string",
+            "maxLength": 4096
+          }
+        },
+        "additionalProperties": false
+      },
+      "maxItems": 8
+    }
+  },
+  "additionalProperties": false
+}
